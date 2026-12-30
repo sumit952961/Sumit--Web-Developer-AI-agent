@@ -951,9 +951,8 @@ body {
   }
 }
 
-/* Responsive Adjustments */
-@media (min-width: 901px) and (max-width: 1480px),
-       (min-width: 901px) and (max-height: 820px) {
+/* Responsive Adjustments (Only 13.6-inch / <= 1450px compact laptops) */
+@media (min-width: 901px) and (max-width: 1450px) {
   .hero__home-content {
     top: 51%;
     transform: translateY(-50%) translateY(16px);
