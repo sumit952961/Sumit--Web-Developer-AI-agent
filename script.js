@@ -6,6 +6,21 @@ if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
 
+function forceScrollTop() {
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  const prevBehavior = document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior = 'auto';
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  requestAnimationFrame(() => {
+    window.scrollTo(0, 0);
+    document.documentElement.style.scrollBehavior = prevBehavior;
+  });
+}
+
 let timers = [];
 
 function clearTimers() {
@@ -22,11 +37,7 @@ function enterHomeState() {
 
 function playIntro() {
   clearTimers();
-  if (window.location.hash) {
-    history.replaceState(null, '', window.location.pathname);
-  }
-  window.scrollTo(0, 0);
-  document.documentElement.scrollTop = 0;
+  forceScrollTop();
   document.documentElement.classList.remove('is-scrollable');
 
   // Reset all stage classes
@@ -68,8 +79,14 @@ function playIntro() {
 skipBtn.addEventListener('click', enterHomeState);
 replayBtn.addEventListener('click', playIntro);
 
-window.addEventListener('beforeunload', () => {
-  window.scrollTo(0, 0);
+window.addEventListener('beforeunload', forceScrollTop);
+window.addEventListener('load', () => {
+  if (!hero.classList.contains('is-home')) {
+    forceScrollTop();
+  }
+});
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) playIntro();
 });
 
 // Start staged intro on page load
