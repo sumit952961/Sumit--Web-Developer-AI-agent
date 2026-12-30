@@ -1005,6 +1005,46 @@ body {
   .hero__location {
     bottom: 1.4rem;
   }
+
+  /* About Me & Minor Projects fit cleanly on 13.6-inch */
+  .about-container {
+    align-items: start;
+    gap: 2.5rem;
+  }
+
+  .about-right {
+    position: sticky;
+    top: 96px;
+  }
+
+  .about-frame {
+    width: 350px;
+    height: 430px;
+  }
+
+  .frame-pill--tl {
+    left: -5%;
+    top: 12%;
+  }
+
+  .frame-pill--mr {
+    right: -5%;
+  }
+
+  .minor-grid {
+    gap: 1.1rem;
+  }
+
+  .minor-card {
+    padding: 1.35rem 1.2rem;
+    gap: 0.65rem;
+  }
+
+  .minor-btn-primary,
+  .minor-btn-outline {
+    padding: 0.42rem 0.82rem;
+    font-size: 0.64rem;
+  }
 }
 
 @media (max-width: 900px) {
