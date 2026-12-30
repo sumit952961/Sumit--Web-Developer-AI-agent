@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="hexStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <linearGradient id="innerBars" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+  </defs>
+  <polygon
+    points="18 3 31 10.5 31 25.5 18 33 5 25.5 5 10.5"
+    stroke="url(#hexStroke)"
+    stroke-width="2.4"
+    fill="#040c1f"
+  />
+  <path
+    d="M22.8 13C22.2 11.4 20.4 10.8 17.9 10.8C15 10.8 13.1 12.1 13.1 14.1C13.1 16.2 14.8 17 18.1 17.8C21.3 18.5 22.9 19.4 22.9 21.6C22.9 23.8 20.8 25.2 17.7 25.2C15 25.2 13.2 24.3 12.4 22.5"
+    stroke="url(#innerBars)"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M10.5 18H14L15.8 15L18.2 21L20.2 16.5L21.8 18H25.5"
+    stroke="#ffffff"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M28.5 5L29.3 7.7L32 8.5L29.3 9.3L28.5 12L27.7 9.3L25 8.5L27.7 7.7Z"
+    fill="#67e8f9"
+  />
+</svg>

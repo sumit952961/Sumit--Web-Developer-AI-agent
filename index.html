@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sumit — Web Developer &amp; AI Agent Builder</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=98" />
+</head>
+<body>
+  <!-- Sparkle Particle Trail Cursor Canvas (Desktop Pointer Only) -->
+  <canvas id="cursorCanvas" class="cursor-canvas" aria-hidden="true"></canvas>
+  <div id="cursorRing" class="cursor-ring" aria-hidden="true"></div>
+  <div id="cursorDot" class="cursor-dot" aria-hidden="true"></div>
+  <section id="home" class="hero" aria-label="Sumit Portfolio">
+    <div class="hero__bg-glow" aria-hidden="true"></div>
+
+    <!-- Top Navbar (Appears after intro completes) -->
+    <header class="navbar" aria-label="Primary Navigation">
+      <a href="#home" class="navbar__brand">
+        <span class="navbar__logo" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 36 36" fill="none">
+            <defs>
+              <linearGradient id="hexStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#67e8f9" />
+                <stop offset="100%" stop-color="#2563eb" />
+              </linearGradient>
+              <linearGradient id="innerBars" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#1d4ed8" />
+              </linearGradient>
+            </defs>
+            <polygon
+              class="logo-hex"
+              points="18 3 31 10.5 31 25.5 18 33 5 25.5 5 10.5"
+              stroke="url(#hexStroke)"
+              stroke-width="2.1"
+              fill="#040c1f"
+            />
+            <!-- Bold geometric S monogram -->
+            <path
+              class="logo-s"
+              d="M22.8 13C22.2 11.4 20.4 10.8 17.9 10.8C15 10.8 13.1 12.1 13.1 14.1C13.1 16.2 14.8 17 18.1 17.8C21.3 18.5 22.9 19.4 22.9 21.6C22.9 23.8 20.8 25.2 17.7 25.2C15 25.2 13.2 24.3 12.4 22.5"
+              stroke="url(#innerBars)"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+            <!-- White pulse accent through center -->
+            <path
+              class="logo-pulse"
+              d="M10.5 18H14L15.8 15L18.2 21L20.2 16.5L21.8 18H25.5"
+              stroke="#ffffff"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <!-- Top-right glowing cyan sparkle -->
+            <path
+              class="logo-star"
+              d="M28.5 5L29.3 7.7L32 8.5L29.3 9.3L28.5 12L27.7 9.3L25 8.5L27.7 7.7Z"
+              fill="#67e8f9"
+              opacity="0.9"
+            />
+          </svg>
+        </span>
+        <span class="navbar__name">SUMIT</span>
+      </a>
+
+      <nav class="navbar__links">
+        <a href="#home" class="navbar__link is-active">Home</a>
+        <a href="#about" class="navbar__link">About</a>
+        <a href="#skills" class="navbar__link">Skills</a>
+        <a href="#projects" class="navbar__link">Projects</a>
+        <a href="#milestones" class="navbar__link">Experience</a>
+        <a href="#certifications" class="navbar__link">Certificates</a>
+        <a href="#contact" class="navbar__link">Contact</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button id="replayIntroBtn" class="btn-replay-mini" type="button" title="Replay Intro" aria-label="Replay Intro">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
+        <a href="https://wa.me/918543906095" target="_blank" rel="noopener noreferrer" class="btn-talk">Let's Talk <span>&#8599;</span></a>
+        <button id="navToggleBtn" class="btn-menu" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <a href="#home" class="mobile-menu__link">Home</a>
+      <a href="#about" class="mobile-menu__link">About</a>
+      <a href="#skills" class="mobile-menu__link">Skills</a>
+      <a href="#projects" class="mobile-menu__link">Projects</a>
+      <a href="#milestones" class="mobile-menu__link">Experience</a>
+      <a href="#certifications" class="mobile-menu__link">Certificates</a>
+      <a href="#contact" class="mobile-menu__link">Contact</a>
+    </div>
+
+    <!-- Giant Staged PORTFOLIO Typography (Background) -->
+    <div class="hero__title-wrap" aria-hidden="true">
+      <svg class="hero__svg-title" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="portfolioGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#22d3ee" />
+            <stop offset="45%" stop-color="#0ea5e9" />
+            <stop offset="100%" stop-color="#041e4d" stop-opacity="0.65" />
+          </linearGradient>
+          <filter id="blueGlow" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <text x="50%" y="78%" text-anchor="middle" class="hero__text-fill" filter="url(#blueGlow)">PORTFOLIO</text>
+        <text x="50%" y="78%" text-anchor="middle" class="hero__text-outline">PORTFOLIO</text>
+      </svg>
+    </div>
+
+    <!-- Portrait (Center during intro -> shifts Right in Home state) -->
+    <div class="hero__portrait-wrap">
+      <div class="hero__portrait-glow" aria-hidden="true"></div>
+      <img src="portrait.png" alt="Sumit Portrait" class="hero__portrait-img" />
+
+      <!-- Floating Glassmorphic Badge -->
+      <div class="hero__badge">
+        <span>Web Dev &middot; AI Agents</span>
+      </div>
+    </div>
+
+    <!-- Intro Stage Left Identity -->
+    <div class="hero__intro-identity">
+      <p class="hero__greeting">Hi I am</p>
+      <p class="hero__name">SUMIT</p>
+      <p class="hero__role">WEB DEVELOPER &amp; AI AGENT BUILDER</p>
+    </div>
+
+    <!-- Intro Stage Right Skills -->
+    <ul class="hero__skills" aria-label="Core Skills">
+      <li class="hero__skill hero__skill--blue">
+        <span class="hero__skill-star" aria-hidden="true">&#10022;</span>
+        <span class="hero__skill-name">Web Dev</span>
+        <span class="hero__skill-bar"></span>
+      </li>
+      <li class="hero__skill hero__skill--cyan">
+        <span class="hero__skill-star" aria-hidden="true">&#10022;</span>
+        <span class="hero__skill-name">AI Agents</span>
+        <span class="hero__skill-bar"></span>
+      </li>
+      <li class="hero__skill hero__skill--red">
+        <span class="hero__skill-star" aria-hidden="true">&#10022;</span>
+        <span class="hero__skill-name">JavaScript</span>
+        <span class="hero__skill-bar"></span>
+      </li>
+      <li class="hero__skill hero__skill--green">
+        <span class="hero__skill-star" aria-hidden="true">&#10022;</span>
+        <span class="hero__skill-name">Python</span>
+        <span class="hero__skill-bar"></span>
+      </li>
+    </ul>
+
+    <!-- Home Hero Left Content (Reveals after intro line completes) -->
+    <div class="hero__home-content">
+      <p class="hero__eyebrow">WELCOME TO MY DIGITAL WORLD</p>
+      <p class="hero__greeting">Hi I am</p>
+      <h1 class="hero__name hero__name--home">SUMIT</h1>
+      <p class="hero__subtitle">Web Developer &middot; AI Agent Builder &middot; Python Learner</p>
+      <p class="hero__desc">
+        Crafting modern web experiences and smart AI agents that turn ideas into reality — building with clean code while leveling up in Python.
+      </p>
+      <div class="hero__cta-row">
+        <a href="#projects" class="btn-primary">Explore My Work <span>&#8599;</span></a>
+        <a href="#contact" class="btn-secondary">Contact Me</a>
+      </div>
+      <div class="hero__socials" aria-label="Social Links">
+        <a href="https://github.com/sumit952961" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.56v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/sumit_patel6565/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sumit-kumar-patel-7aa99437b/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+        </a>
+        <a href="https://wa.me/918543906095" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.07c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.04.9 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.13.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom-Left Tagline (Intro) & Scroll Cue (Home) -->
+    <div class="hero__tagline">
+      DESIGN &middot; TECHNOLOGY &middot; INNOVATION
+    </div>
+    <a href="#about" class="hero__scroll-cue">
+      <span class="mouse-sign" aria-hidden="true">
+        <span class="mouse-sign__wheel"></span>
+      </span>
+      SCROLL TO EXPLORE <span>&darr;</span>
+    </a>
+
+    <!-- Right-Side Section Indicator (Home) -->
+    <div class="hero__page-indicator" aria-hidden="true">
+      <span>01</span>
+      <span class="hero__page-line"></span>
+      <span>07</span>
+    </div>
+
+    <!-- Bottom-Right Intro Controls & Persistent Location -->
+    <div class="hero__controls">
+      <button id="skipIntroBtn" class="btn-skip" type="button">
+        SKIP INTRO <span>&#8599;</span>
+      </button>
+    </div>
+    <span class="hero__location">VARANASI, UP<br />INDIA</span>
+
+    <!-- Bottom Intro Progress Bar -->
+    <div class="hero__progress-track" aria-hidden="true">
+      <div id="introProgress" class="hero__progress-bar"></div>
+    </div>
+  </section>
+
+  <!-- 01 — WHO AM I? (About Me Section) -->
+  <section id="about" class="about-section" aria-label="About Me">
+    <div class="about-container">
+      <div class="about-left">
+        <p class="about-eyebrow">01 &mdash; WHO AM I?</p>
+        <h2 class="about-heading">About <span>Me</span></h2>
+
+        <div class="about-bio">
+          <p>
+            I'm <strong>Sumit Kumar Patel</strong>, a B.Tech Information Technology student at <strong>Rajkiya Engineering College, Banda</strong> (Dr. A.P.J. Abdul Kalam Technical University). I build projects that combine modern web development and AI agents to turn ideas into practical, real-world products.
+          </p>
+          <p>
+            For my major project, <a href="https://skillzeno.in" target="_blank" rel="noopener noreferrer" class="about-highlight">skillzeno.in</a>, I built a career-readiness and skill-development platform featuring virtual internships, QR-verified skill certifications, live technical contests, and an AI ATS Resume Builder for students. I'm also leveling up in Python to engineer smarter AI workflows.
+          </p>
+          <p>
+            I learn best by building: starting from a real student or developer problem, writing clean code, experimenting with AI agents, and shipping platforms people can actually use.
+          </p>
+        </div>
+
+        <div class="about-exploring">
+          <span class="about-exploring__label">CURRENTLY EXPLORING</span>
+          <div class="about-exploring__pills">
+            <span class="explore-pill">AI Agents</span>
+            <span class="explore-pill">Python</span>
+            <span class="explore-pill">Web Animation</span>
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <span class="edu-card__eyebrow">EDUCATION</span>
+          <h3 class="edu-card__college">Rajkiya Engineering College, Banda</h3>
+          <p class="edu-card__degree">B.Tech in Information Technology &middot; Dr. A.P.J. Abdul Kalam Technical University</p>
+        </div>
+      </div>
+
+      <div class="about-right">
+        <div class="about-frame">
+          <div class="about-frame__glow" aria-hidden="true"></div>
+          <img src="portrait.png" alt="Sumit Portrait" class="about-frame__img" />
+
+          <span class="frame-pill frame-pill--tl">Web Developer</span>
+          <a href="https://skillzeno.in" target="_blank" rel="noopener noreferrer" class="frame-pill frame-pill--mr">skillzeno.in</a>
+          <span class="frame-pill frame-pill--bl">AI Agents &middot; Python</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="about-stats">
+      <div class="stat-item">
+        <span class="stat-num" data-target="10" data-suffix="+">0+</span>
+        <span class="stat-label">SKILLS</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="7" data-suffix="+">0+</span>
+        <span class="stat-label">PROJECTS</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="3" data-suffix="">0</span>
+        <span class="stat-label">FOCUS AREAS</span>
+      </div>
+    </div>
+
+    <!-- What I Do -->
+    <div class="what-i-do">
+      <h3 class="what-heading">What I <span>Do</span></h3>
+      <div class="what-grid">
+        <div class="what-card">
+          <div class="what-icon what-icon--cyan" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="winGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="100%" stop-color="#2563eb"/>
+                </linearGradient>
+              </defs>
+              <rect x="6" y="10" width="52" height="44" rx="9" fill="#061433" stroke="url(#winGrad)" stroke-width="2.8"/>
+              <path d="M6 21H58" stroke="url(#winGrad)" stroke-width="2.2"/>
+              <circle cx="15" cy="15.5" r="2" fill="#f87171"/>
+              <circle cx="22" cy="15.5" r="2" fill="#fbbf24"/>
+              <circle cx="29" cy="15.5" r="2" fill="#34d399"/>
+              <path d="M23 32L16 38L23 44" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M41 32L48 38L41 44" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M35 30L29 46" stroke="#a5f3fc" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="what-title">Web Development</p>
+        </div>
+
+        <div class="what-card">
+          <div class="what-icon what-icon--amber" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="botGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#c084fc"/>
+                  <stop offset="100%" stop-color="#6366f1"/>
+                </linearGradient>
+              </defs>
+              <rect x="14" y="14" width="36" height="36" rx="9" fill="rgba(139,92,246,0.18)" stroke="url(#botGrad)" stroke-width="3"/>
+              <path d="M23 6V14M32 6V14M41 6V14M23 50V58M32 50V58M41 50V58M6 23H14M6 32H14M6 41H14M50 23H58M50 32H58M50 41H58" stroke="url(#botGrad)" stroke-width="2.8" stroke-linecap="round"/>
+              <rect x="21" y="21" width="22" height="22" rx="5" fill="url(#botGrad)"/>
+              <text x="32" y="37" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14">AI</text>
+            </svg>
+          </div>
+          <p class="what-title">AI Agents</p>
+        </div>
+
+        <div class="what-card">
+          <div class="what-icon what-icon--blue" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 48 48" fill="none">
+              <defs>
+                <linearGradient id="pyBlue" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#60a5fa"/>
+                  <stop offset="100%" stop-color="#2563eb"/>
+                </linearGradient>
+                <linearGradient id="pyGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fde047"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+              <path d="M23.8 6C16.5 6 17 9.2 17 9.2V13.6H24.2V15.2H12.4C12.4 15.2 7 14.6 7 22.2C7 29.8 11.7 29.5 11.7 29.5H14.6V25.5C14.6 25.5 14.4 20.8 19.2 20.8H26.4C26.4 20.8 30.8 20.9 30.8 16.5V10.1C30.8 10.1 31.5 6 23.8 6ZM19.8 8.6C20.6 8.6 21.2 9.2 21.2 10C21.2 10.8 20.6 11.4 19.8 11.4C19 11.4 18.4 10.8 18.4 10C18.4 9.2 19 8.6 19.8 8.6Z" fill="url(#pyBlue)"/>
+              <path d="M24.2 42C31.5 42 31 38.8 31 38.8V34.4H23.8V32.8H35.6C35.6 32.8 41 33.4 41 25.8C41 18.2 36.3 18.5 36.3 18.5H33.4V22.5C33.4 22.5 33.6 27.2 28.8 27.2H21.6C21.6 27.2 17.2 27.1 17.2 31.5V37.9C17.2 37.9 16.5 42 24.2 42ZM28.2 39.4C27.4 39.4 26.8 38.8 26.8 38C26.8 37.2 27.4 36.6 28.2 36.6C29 36.6 29.6 37.2 29.6 38C29.6 38.8 29 39.4 28.2 39.4Z" fill="url(#pyGold)"/>
+            </svg>
+          </div>
+          <p class="what-title">Python &amp; Logic</p>
+        </div>
+
+        <div class="what-card">
+          <div class="what-icon what-icon--white" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <path d="M24 10H32V24H24C20.1 24 17 20.9 17 17C17 13.1 20.1 10 24 10Z" fill="#f24e1e"/>
+              <path d="M32 10H40C43.9 10 47 13.1 47 17C47 20.9 43.9 24 40 24H32V10Z" fill="#ff7262"/>
+              <path d="M24 24H32V38H24C20.1 38 17 34.9 17 31C17 27.1 20.1 24 24 24Z" fill="#a259ff"/>
+              <circle cx="39.5" cy="31" r="7" fill="#1abcfe"/>
+              <path d="M24 38H32V45C32 48.9 28.9 52 25 52C21.1 52 18 48.9 18 45C18 41.1 20.1 38 24 38Z" fill="#0acf83"/>
+            </svg>
+          </div>
+          <p class="what-title">Interactive UI</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 — WHAT I KNOW (My Skills 3D Carousel) -->
+  <section id="skills" class="skills-section" aria-label="My Skills">
+    <div class="skills-header">
+      <p class="about-eyebrow">02 &mdash; WHAT I KNOW</p>
+      <h2 class="about-heading">My <span>Skills</span></h2>
+      <p class="skills-subtitle">Technologies &amp; Tools I Work With</p>
+    </div>
+
+    <div class="carousel-stage" role="region" aria-label="Skills Carousel">
+      <div id="skillsTrack" class="carousel-track"></div>
+    </div>
+
+    <div class="carousel-footer">
+      <h3 id="activeSkillTitle" class="carousel-active-title">HTML &amp; CSS</h3>
+      <p id="activeSkillCount" class="carousel-count">01 / 08</p>
+      <div class="carousel-controls">
+        <button id="prevSkillBtn" class="carousel-arrow" type="button" aria-label="Previous skill">&larr;</button>
+        <div id="skillDots" class="carousel-dots" role="tablist" aria-label="Skill slides"></div>
+        <button id="nextSkillBtn" class="carousel-arrow" type="button" aria-label="Next skill">&rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — WHAT I'VE BUILT (My Projects) -->
+  <section id="projects" class="projects-section" aria-label="My Projects">
+    <!-- Curved Blue-to-Light Arch Transition -->
+    <div class="projects-arch" aria-hidden="true">
+      <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+        <path id="archBluePath" d="M0 240 Q720 220 1440 240 Z" fill="#0047ff" />
+        <path id="archLightPath" d="M0 240 Q720 240 1440 240 Z" fill="#dcdde0" />
+      </svg>
+    </div>
+
+    <div class="projects-inner">
+      <div class="projects-header">
+        <p class="projects-eyebrow">03 &mdash; WHAT I'VE BUILT</p>
+        <h2 class="projects-heading">My <span>Projects</span></h2>
+        <p class="projects-subtitle">BUILD &middot; ANALYZE &middot; INNOVATE</p>
+      </div>
+
+      <!-- Featured Project Card (SkillZeno) -->
+      <div class="major-wrap">
+        <div class="major-card">
+          <div class="major-card__left">
+            <h3 class="major-card__title">Skill<span>Zeno</span></h3>
+            <p class="major-card__desc">
+              An MSME-recognized career-readiness platform for virtual internships, QR-verified skill certifications, live technical contests, and an AI ATS Resume Builder.
+            </p>
+            <div class="major-card__tags">
+              <span>VIRTUAL INTERNSHIPS</span>
+              <span>QR CERTIFICATES</span>
+              <span>AI ATS RESUME</span>
+              <span>LIVE CONTESTS</span>
+            </div>
+            <div class="major-card__actions">
+              <button id="viewDetailsBtn" type="button" class="major-btn-primary">VIEW DETAILS</button>
+              <a href="https://skillzeno.in" target="_blank" rel="noopener noreferrer" class="major-btn-outline">LIVE DEMO <span>&#8599;</span></a>
+            </div>
+          </div>
+
+          <div class="major-card__right">
+            <div class="mockup-emblem">
+              <img src="skillzeno-logo.png" alt="SkillZeno Logo" class="mockup-emblem__img" />
+            </div>
+            <div class="browser-frame">
+              <div class="browser-frame__bar">
+                <div class="browser-frame__dots">
+                  <span class="dot-red"></span>
+                  <span class="dot-yellow"></span>
+                  <span class="dot-green"></span>
+                </div>
+                <span class="browser-frame__url">skillzeno.in</span>
+                <span class="browser-frame__num">01</span>
+              </div>
+              <div class="browser-frame__body">
+                <img src="skillzeno-preview.jpg?v=3" alt="SkillZeno Platform Preview" class="mockup-img" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minor Projects Divider Heading -->
+      <div class="minor-divider">
+        <span class="minor-line minor-line--left"></span>
+        <h3 class="minor-heading">Minor <span>Projects</span></h3>
+        <span class="minor-line minor-line--right"></span>
+      </div>
+
+      <!-- 6 Minor Project Cards -->
+      <div class="minor-grid">
+        <article class="minor-card">
+          <div class="minor-card__body">
+            <span class="minor-num">01</span>
+            <span class="minor-eyebrow">FULL-STACK QUIZ PLATFORM</span>
+            <h4 class="minor-title">QuizNova Hub</h4>
+            <p class="minor-desc">Full-stack quiz platform built so companies can create custom quizzes and their users can sign in, attempt tests, view results, and check the leaderboard.</p>
+            <div class="minor-tags">
+              <span>React</span>
+              <span>Vite</span>
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>MongoDB</span>
+            </div>
+            <div class="minor-actions">
+              <button id="viewQuizDetailsBtn" type="button" class="minor-btn-primary">VIEW DETAILS</button>
+              <a href="https://quiznova-4gii.onrender.com/" target="_blank" rel="noopener noreferrer" class="minor-btn-outline">LIVE DEMO <span>&#8599;</span></a>
+            </div>
+          </div>
+          <div class="minor-icon minor-icon--green" aria-hidden="true">&#9654;</div>
+        </article>
+
+        <article class="minor-card">
+          <div class="minor-card__body">
+            <span class="minor-num">02</span>
+            <span class="minor-eyebrow">AI-POWERED RESUME WORKSUITE</span>
+            <h4 class="minor-title">AI Resume Builder &amp; ATS Optimizer</h4>
+            <p class="minor-desc">Build recruiter-ready tech resumes that bypass automated filters and showcase verified credentials with instant QR validation.</p>
+            <div class="minor-tags">
+              <span>ATS-Compliant</span>
+              <span>Instant QR Verify</span>
+              <span>1-Click PDF Export</span>
+              <span>36+ Tech Templates</span>
+            </div>
+            <div class="minor-actions">
+              <button id="viewResumeDetailsBtn" type="button" class="minor-btn-primary">VIEW DETAILS</button>
+              <a href="https://skillzeno.in/resume-builder" target="_blank" rel="noopener noreferrer" class="minor-btn-outline">LIVE DEMO <span>&#8599;</span></a>
+            </div>
+          </div>
+          <div class="minor-icon minor-icon--blue" aria-hidden="true">&#9636;</div>
+        </article>
+
+        <article class="minor-card">
+          <div class="minor-card__body">
+            <span class="minor-num">03</span>
+            <span class="minor-eyebrow">ATS SCANNER &amp; KEYWORD ANALYZER</span>
+            <h4 class="minor-title">Smart ATS Checker &amp; Keyword Analyzer</h4>
+            <p class="minor-desc">Benchmark your resume against Workday, Greenhouse &amp; Lever ATS algorithms with instant keyword gap analysis.</p>
+            <div class="minor-tags">
+              <span>Workday &amp; Lever</span>
+              <span>Keyword Gap Analysis</span>
+              <span>98.4% Pass Rate</span>
+              <span>54,000+ Audited</span>
+            </div>
+            <div class="minor-actions">
+              <button id="viewAtsDetailsBtn" type="button" class="minor-btn-primary">VIEW DETAILS</button>
+              <a href="https://skillzeno.in/resume-builder/ats-scanner" target="_blank" rel="noopener noreferrer" class="minor-btn-outline">LIVE DEMO <span>&#8599;</span></a>
+            </div>
+          </div>
+          <div class="minor-icon minor-icon--cyan" aria-hidden="true">&#9670;</div>
+        </article>
+
+        <article class="minor-card">
+          <div class="minor-card__body">
+            <span class="minor-num">04</span>
+            <span class="minor-eyebrow">CERTIFICATE &amp; BULK EMAIL AUTOMATION</span>
+            <h4 class="minor-title">WDC CertMailer Studio</h4>
+            <p class="minor-desc">Full-stack certificate generation and bulk email automation studio with drag-and-drop canvas, CSV/Excel import, and live SMTP delivery tracking.</p>
+            <div class="minor-tags">
+              <span>Node.js</span>
+              <span>Express.js</span>
+              <span>Nodemailer</span>
+              <span>PDF-lib</span>
+              <span>ExcelJS</span>
+            </div>
+            <div class="minor-actions">
+              <button id="viewWdcDetailsBtn" type="button" class="minor-btn-primary">VIEW DETAILS</button>
+              <button id="wdcDemoBtn" type="button" class="minor-btn-outline">LIVE DEMO <span>&#8599;</span></button>
+            </div>
+          </div>
+          <div class="minor-icon minor-icon--amber" aria-hidden="true">&#9881;</div>
+        </article>
+
+        <article class="minor-card">
+          <div class="minor-card__body">
+            <span class="minor-num">05</span>
+            <span class="minor-eyebrow">PRODUCT REVIEW &amp; MODERATION SYSTEM</span>
+            <h4 class="minor-title">Feedback Portal</h4>
+            <p class="minor-desc">React 19 app with 120 dynamic products across 6 categories, 1&ndash;5 star ratings, pending review workflow, and an /admin approve/reject dashboard.</p>
+            <div class="minor-tags">
+              <span>React 19</span>
+              <span>Vite 8</span>
+              <span>React Router 7</span>
+              <span>LocalStorage</span>
+              <span>Lucide Icons</span>
+            </div>
+            <div class="minor-actions">
+              <button id="viewFeedbackDetailsBtn" type="button" class="minor-btn-primary">VIEW DETAILS</button>
+              <button id="feedbackDemoBtn" type="button" class="minor-btn-outline">LIVE DEMO <span>&#8599;</span></button>
+            </div>
+          </div>
+          <div class="minor-icon minor-icon--purple" aria-hidden="true">&#10022;</div>
+        </article>
+
+        <article class="minor-card">
+          <div class="minor-card__body">
+            <span class="minor-num">06</span>
+            <span class="minor-eyebrow">ACADEMIC STUDY &amp; PYQ PORTAL</span>
+            <h4 class="minor-title">B.Tech Notes Hub</h4>
+            <p class="minor-desc">Centralized study platform for B.Tech students featuring semester-wise notes, previous year question papers (PYQs), and quick subject filtering.</p>
+            <div class="minor-tags">
+              <span>HTML / CSS</span>
+              <span>JavaScript</span>
+              <span>Semester Notes</span>
+              <span>PYQ Archive</span>
+            </div>
+            <div class="minor-actions">
+              <button id="viewNotesDetailsBtn" type="button" class="minor-btn-primary">VIEW DETAILS</button>
+              <button id="notesDemoBtn" type="button" class="minor-btn-outline">LIVE DEMO <span>&#8599;</span></button>
+            </div>
+          </div>
+          <div class="minor-icon minor-icon--red" aria-hidden="true">&#9889;</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 — EXPERIENCE & MILESTONES -->
+  <section id="milestones" class="milestones-section" aria-label="Experience and Milestones">
+    <div class="milestones-container">
+      <div class="milestones-header">
+        <p class="about-eyebrow">04 &mdash; JOURNEY</p>
+        <h2 class="milestones-heading"><span class="dot-accent"></span> EXPERIENCE &amp; <span>MILESTONES</span></h2>
+      </div>
+
+      <div class="timeline">
+        <span id="timelineProgress" class="timeline-progress" aria-hidden="true"></span>
+        <article class="timeline-item is-expanded">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-top">
+              <span class="timeline-year">2026</span>
+              <span class="timeline-badge">3RD PLACE</span>
+            </div>
+            <h3 class="timeline-title">CodeYudh Hackathon &mdash; Chandigarh University</h3>
+            <p class="timeline-org">Department of CSE &middot; Oct 28&ndash;29, 2026</p>
+            <p class="timeline-summary">Secured 3rd position in the CodeYudh Hackathon organized with ADC, GFG, IETE, CSI, IDC &amp; Innovate Tech.</p>
+            <button type="button" class="timeline-toggle" aria-expanded="true">HIDE DETAILS &minus;</button>
+            <div class="timeline-extra">
+              <p>Built and pitched a working full-stack solution under hackathon time constraints, earning 3rd place among competing engineering teams at Chandigarh University.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-top">
+              <span class="timeline-year">2026</span>
+              <span class="timeline-badge">INTERNSHIP</span>
+            </div>
+            <h3 class="timeline-title">Full Stack Web Development Intern &mdash; CodeBricks</h3>
+            <p class="timeline-org">MSME Recognized &middot; Aug 10 &ndash; Sep 10, 2026 &middot; ID: CB/AV/561352</p>
+            <p class="timeline-summary">Completed the CodeBricks Full Stack Web Development Internship Program, building responsive interfaces and backend workflows.</p>
+            <button type="button" class="timeline-toggle" aria-expanded="false">READ DETAILS +</button>
+            <div class="timeline-extra">
+              <p>Worked across frontend UI components, REST APIs, and full-stack project deliverables during the 1-month intensive internship program.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-top">
+              <span class="timeline-year">2026</span>
+              <span class="timeline-badge">FOUNDER</span>
+            </div>
+            <h3 class="timeline-title">SkillZeno Learning Systems &mdash; skillzeno.in</h3>
+            <p class="timeline-org">MSME Reg: UDYAM-UP-75-0200760 &middot; Varanasi, UP</p>
+            <p class="timeline-summary">Launched an MSME-registered career-readiness platform offering virtual internships, QR certifications, live contests &amp; AI ATS Resume tools.</p>
+            <button type="button" class="timeline-toggle" aria-expanded="false">READ DETAILS +</button>
+            <div class="timeline-extra">
+              <p>Trained 500+ students across 20+ virtual internship programs with 100+ completed projects, an AI ATS Resume Builder, and Workday/Lever-calibrated ATS Score Scanner.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-top">
+              <span class="timeline-year">2026</span>
+              <span class="timeline-badge">BUILDER</span>
+            </div>
+            <h3 class="timeline-title">WDC CertMailer Studio &mdash; Web Development Club</h3>
+            <p class="timeline-org">Rajkiya Engineering College, Banda</p>
+            <p class="timeline-summary">Engineered a full-stack certificate generator and bulk SMTP email automation system for club events and workshops.</p>
+            <button type="button" class="timeline-toggle" aria-expanded="false">READ DETAILS +</button>
+            <div class="timeline-extra">
+              <p>Automated personalized PDF certificate generation with drag-and-drop canvas placement, CSV/Excel import, and live email delivery tracking.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — VERIFIED LEARNING / CERTIFICATIONS -->
+  <section id="certifications" class="certs-section" aria-label="Learning Milestones and Certifications">
+    <div class="certs-container">
+      <div class="certs-topbar">
+        <span>05 / VERIFIED LEARNING</span>
+        <span class="certs-topbar__right">CERTIFICATIONS</span>
+      </div>
+
+      <h2 class="certs-heading">
+        <span class="dot-accent"></span> LEARNING<br /><span>MILESTONES.</span>
+      </h2>
+
+      <div class="certs-grid">
+        <article class="cert-card">
+          <div class="cert-thumb">
+            <img src="cert-codeyudh.jpg" alt="CodeYudh Hackathon 3rd Position Certificate" />
+          </div>
+          <div class="cert-body">
+            <span class="cert-tag">HACKATHON &middot; 3RD POSITION</span>
+            <h3 class="cert-title">CodeYudh Hackathon</h3>
+            <p class="cert-meta">Chandigarh University &middot; October 2026</p>
+            <div class="cert-actions">
+              <button type="button" class="cert-btn inspect-cert-btn" data-cert-src="cert-codeyudh.jpg" data-cert-title="CodeYudh Hackathon — 3rd Position (Chandigarh University)">INSPECT</button>
+              <a href="cert-codeyudh.jpg" target="_blank" rel="noopener noreferrer" class="cert-btn">OPEN FILE <span>&#8599;</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card">
+          <div class="cert-thumb">
+            <img src="cert-codebricks.jpg" alt="CodeBricks Full Stack Web Development Internship Certificate" />
+          </div>
+          <div class="cert-body">
+            <span class="cert-tag">INTERNSHIP COMPLETION</span>
+            <h3 class="cert-title">Full Stack Web Development</h3>
+            <p class="cert-meta">CodeBricks (MSME) &middot; Sep 2026</p>
+            <div class="cert-actions">
+              <button type="button" class="cert-btn inspect-cert-btn" data-cert-src="cert-codebricks.jpg" data-cert-title="CodeBricks Internship — Full Stack Web Development (ID: CB/AV/561352)">INSPECT</button>
+              <a href="cert-codebricks.jpg" target="_blank" rel="noopener noreferrer" class="cert-btn">OPEN FILE <span>&#8599;</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 — LET'S CONNECT (Contact & Footer) -->
+  <section id="contact" class="contact-section" aria-label="Contact">
+    <div class="contact-inner">
+      <p class="contact-eyebrow">06 &mdash; LET'S CONNECT</p>
+      <h2 class="contact-heading">
+        Have an idea?<br /><span>Let's build it.</span>
+      </h2>
+      <p class="contact-sub">
+        Let's connect, collaborate and create something extraordinary.
+      </p>
+      <div class="contact-cta-wrap">
+        <a href="mailto:skumarpatel898@gmail.com" class="contact-btn">
+          Send Me an Email <span>&#8599;</span>
+        </a>
+        <a href="mailto:skumarpatel898@gmail.com" class="contact-email">
+          skumarpatel898@gmail.com
+        </a>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 SUMIT KUMAR PATEL. All Rights Reserved.</span>
+      <span class="site-footer__right">DESIGNED WITH PASSION.</span>
+    </footer>
+  </section>
+
+  <!-- Certificate Lightbox Modal -->
+  <div id="certModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-cert-modal></div>
+    <div class="modal__panel" style="max-width: 820px;">
+      <div class="modal__header">
+        <div class="modal__brand">
+          <div>
+            <h3 id="certModalTitle" class="modal__title">Certificate <span>Preview</span></h3>
+            <p id="certModalSub" class="modal__sub">VERIFIED CREDENTIAL</p>
+          </div>
+        </div>
+        <button id="closeCertModalBtn" class="modal__close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal__body" style="padding: 1.25rem;">
+        <img id="certModalImg" src="" alt="Certificate Full View" class="cert-modal-img" />
+      </div>
+    </div>
+  </div>
+
+  <!-- SkillZeno Details Modal -->
+  <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div class="modal__brand">
+          <img src="skillzeno-logo.png" alt="SkillZeno Logo" class="modal__logo" />
+          <div>
+            <h3 id="modalTitle" class="modal__title">Skill<span>Zeno</span></h3>
+            <p class="modal__sub">MSME Reg No: UDYAM-UP-75-0200760</p>
+          </div>
+        </div>
+        <button id="closeModalBtn" class="modal__close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal__body">
+        <h4 class="modal__section-title">What SkillZeno Offers Students &amp; Institutions</h4>
+        <ul class="modal__list">
+          <li><strong>Project-Based Virtual Internships:</strong> Guided technical and management tracks where learners build real deliverables, receive structured feedback, and earn verifiable completion certificates.</li>
+          <li><strong>Proctored Industry Skill Certifications:</strong> Timed 15-question progressive assessments (Easy &rarr; Medium &rarr; Hard) across 30+ engineering and business domains with lifetime QR &amp; ID verification.</li>
+          <li><strong>Live National Contests &amp; Practice Quizzes:</strong> Competitive assessments (including multi-stage events in association with Unstop) and topic-focused practice quizzes to sharpen placement readiness.</li>
+          <li><strong>AI ATS Resume Builder &amp; Score Scanner:</strong> 36+ recruiter-tested resume templates paired with real-time ATS keyword audits.</li>
+          <li><strong>Editorial Career Guides:</strong> Original, research-backed articles covering off-campus placements, interview strategies, cold emailing, and semester-by-semester career roadmaps.</li>
+        </ul>
+
+        <h4 class="modal__section-title">Organization, Editorial &amp; Quality Standards</h4>
+        <p class="modal__text">
+          SkillZeno Learning Systems is a Government of India MSME-registered educational and career-readiness platform (Registration No: <strong>UDYAM-UP-75-0200760</strong>), located at NH-56 near Agrasen Chauraha Usarpurwa, Shivpur, Varanasi, Uttar Pradesh 221003. Our mission is to make practical technical training, proctored skill certifications, and career guidance accessible to college students across India.
+        </p>
+        <p class="modal__text">
+          Every career article, internship milestone, and assessment published on SkillZeno is original, reviewed for accuracy by our academic and placement advisory contributors, and updated regularly. For support, partnerships, or verification inquiries, contact us at <a href="mailto:skillzeno26@gmail.com" class="modal__email">skillzeno26@gmail.com</a>.
+        </p>
+      </div>
+
+      <div class="modal__footer">
+        <a href="https://skillzeno.in" target="_blank" rel="noopener noreferrer" class="major-btn-primary">VISIT SKILLZENO.IN <span>&#8599;</span></a>
+        <button type="button" class="major-btn-outline" data-close-modal>CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume Builder Details Modal -->
+  <div id="resumeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-resume-modal></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div class="modal__brand">
+          <img src="skillzeno-logo.png" alt="SkillZeno Logo" class="modal__logo" />
+          <div>
+            <h3 id="resumeModalTitle" class="modal__title">Resume Builder &amp; <span>ATS Optimizer</span></h3>
+            <p class="modal__sub">AI-POWERED RESUME WORKSUITE</p>
+          </div>
+        </div>
+        <button id="closeResumeModalBtn" class="modal__close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal__body">
+        <h4 class="modal__section-title">Overview</h4>
+        <p class="modal__text">
+          Build recruiter-ready tech resumes that bypass automated filters and showcase your verified SkillZeno internship credentials with instant QR validation.
+        </p>
+
+        <h4 class="modal__section-title">Key Capabilities</h4>
+        <ul class="modal__list">
+          <li><strong>ATS-Compliant Formatting:</strong> Structured layouts engineered to pass automated Applicant Tracking Systems cleanly.</li>
+          <li><strong>Instant QR Verify:</strong> Embed verifiable SkillZeno internship and skill certification QR badges directly on your resume.</li>
+          <li><strong>1-Click PDF Export:</strong> Export crisp, print-ready, recruiter-friendly PDF resumes in one click.</li>
+          <li><strong>36+ Tech Templates:</strong> Curated templates tailored for software developers, AI/ML engineers, data analysts, and freshers.</li>
+        </ul>
+      </div>
+
+      <div class="modal__footer">
+        <a href="https://skillzeno.in/resume-builder" target="_blank" rel="noopener noreferrer" class="major-btn-primary">OPEN RESUME BUILDER <span>&#8599;</span></a>
+        <button type="button" class="major-btn-outline" data-close-resume-modal>CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Smart ATS Checker Details Modal -->
+  <div id="atsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="atsModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-ats-modal></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div class="modal__brand">
+          <img src="skillzeno-logo.png" alt="SkillZeno Logo" class="modal__logo" />
+          <div>
+            <h3 id="atsModalTitle" class="modal__title">Smart ATS Checker &amp; <span>Keyword Analyzer</span></h3>
+            <p class="modal__sub">WORKDAY &middot; GREENHOUSE &middot; LEVER CALIBRATED</p>
+          </div>
+        </div>
+        <button id="closeAtsModalBtn" class="modal__close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal__body">
+        <h4 class="modal__section-title">Overview</h4>
+        <p class="modal__text">
+          Benchmark your resume against applicant tracking algorithms used by Workday, Greenhouse, and Lever. Uncover missing tech keywords, verify vector parsing, and get instant recommendations to land top interviews.
+        </p>
+
+        <div class="modal__stats">
+          <div class="modal__stat">
+            <strong>98.4%</strong>
+            <span>First-Round Pass Rate</span>
+          </div>
+          <div class="modal__stat">
+            <strong>54,000+</strong>
+            <span>Resumes Audited</span>
+          </div>
+          <div class="modal__stat">
+            <strong>+36%</strong>
+            <span>Average Score Boost</span>
+          </div>
+        </div>
+
+        <h4 class="modal__section-title">Key Capabilities</h4>
+        <ul class="modal__list">
+          <li><strong>Workday &amp; Lever Calibrated:</strong> Parses and scores resumes against real-world enterprise ATS rules.</li>
+          <li><strong>Instant Keyword Gap Analysis:</strong> Highlights missing technical skills and role-specific keywords immediately.</li>
+          <li><strong>Quantifiable Impact Scored:</strong> Evaluates action verbs, measurable achievements, and resume structure.</li>
+        </ul>
+      </div>
+
+      <div class="modal__footer">
+        <a href="https://skillzeno.in/resume-builder/ats-scanner" target="_blank" rel="noopener noreferrer" class="major-btn-primary">CHECK ATS SCORE <span>&#8599;</span></a>
+        <button type="button" class="major-btn-outline" data-close-ats-modal>CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WDC CertMailer Studio Details Modal -->
+  <div id="wdcModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="wdcModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-wdc-modal></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div class="modal__brand">
+          <div>
+            <h3 id="wdcModalTitle" class="modal__title">WDC <span>CertMailer Studio</span></h3>
+            <p class="modal__sub">CERTIFICATE &amp; BULK EMAIL AUTOMATION &middot; WEB DEVELOPMENT CLUB</p>
+          </div>
+        </div>
+        <button id="closeWdcModalBtn" class="modal__close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal__body">
+        <h4 class="modal__section-title">Detailed Portfolio Description</h4>
+        <p class="modal__text">
+          WDC CertMailer Studio is a web-based certificate and email automation system developed for the Web Development Club. Users can upload PDF, PNG, or JPG templates, position recipient names and certificate IDs directly on the canvas, import recipient lists from CSV/Excel, design personalized emails with variables like <code>{{name}}</code>, send a test email, and dispatch bulk personalized certificate PDFs with live delivery tracking and downloadable CSV reports.
+        </p>
+
+        <h4 class="modal__section-title">Main Features</h4>
+        <ul class="modal__list">
+          <li><strong>Template Canvas &amp; Positioning:</strong> PDF, PNG, and JPG certificate upload with drag-and-drop name &amp; sequential ID placement.</li>
+          <li><strong>Recipient Management:</strong> CSV/Excel import, validation, local storage, and Excel/PDF recipient list export.</li>
+          <li><strong>Email Designer &amp; Test Mode:</strong> Custom subject/body templates, SMTP configuration, and test email before bulk dispatch.</li>
+          <li><strong>Bulk Dispatch &amp; Live Tracking:</strong> Automated personalized PDF generation, attachment, live progress, and downloadable CSV delivery report.</li>
+        </ul>
+
+        <h4 class="modal__section-title">Tech Stack</h4>
+        <p class="modal__text">
+          <strong>Frontend:</strong> HTML, CSS, JavaScript &nbsp;|&nbsp;
+          <strong>Backend:</strong> Node.js, Express.js &nbsp;|&nbsp;
+          <strong>Email:</strong> Nodemailer, SMTP &nbsp;|&nbsp;
+          <strong>Certificate &amp; Data:</strong> PDF-lib, MuPDF, ExcelJS, XLSX, Multer, dotenv
+        </p>
+      </div>
+
+      <div class="modal__footer">
+        <button type="button" class="major-btn-outline" data-close-wdc-modal>CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WDC CertMailer Live Demo Notice Pop-Up -->
+  <div id="wdcDemoModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="wdcDemoModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-wdc-demo></div>
+    <div class="modal__panel" style="max-width: 520px;">
+      <div class="modal__header">
+        <div class="modal__brand">
+          <div>
+            <h3 id="wdcDemoModalTitle" class="modal__title">WDC CertMailer <span>Live Demo</span></h3>
+            <p class="modal__sub">INTERNAL CLUB AUTOMATION SUITE</p>
+          </div>
+        </div>
+        <button id="closeWdcDemoBtn" class="modal__close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal__body">
+        <p class="modal__text">
+          <strong>WDC CertMailer Studio</strong> is an internal full-stack automation tool built for the Web Development Club using <strong>Node.js, Express.js, Nodemailer (SMTP), PDF-lib, and ExcelJS</strong>.
+        </p>
+        <p class="modal__text">
+          Because it dispatches bulk emails through authenticated SMTP credentials and generates certificate PDFs on the server, the public live demo is kept private for security. You can explore the complete architecture and workflow in <strong>View Details</strong> or request a live walkthrough via Contact!
+        </p>
+      </div>
+
+      <div class="modal__footer">
+        <button type="button" class="major-btn-primary" data-close-wdc-demo>GOT IT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QuizNova Hub Details Modal -->
+  <div id="quizModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-quiz-modal></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div class="modal__brand">
+          <div>
+            <h3 id="quizModalTitle" class="modal__title">QuizNova <span>Hub</span></h3>
+            <p class="modal__sub">FULL-STACK QUIZ PLATFORM &middot; MERN + VITE</p>
+          </div>
+        </div>
+        <button id="closeQuizModalBtn" class="modal__close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal__body">
+        <h4 class="modal__section-title">Project Overview</h4>
+        <p class="modal__text">
+          Built a responsive full-stack quiz and assessment platform designed for both learners and organizations — companies can create and host their own custom quizzes, and their users or candidates can sign in, choose categories, attempt timed quizzes, view instant evaluated results, and check live leaderboard rankings.
+        </p>
+        <p class="modal__text">
+          The project uses a React and Vite frontend with a Node.js and Express backend, plus MongoDB for data storage, featuring a custom dark interface with reusable styles and responsive layouts.
+        </p>
+
+        <h4 class="modal__section-title">Tech Stack</h4>
+        <p class="modal__text">
+          <strong>Frontend:</strong> React, Vite, CSS &nbsp;|&nbsp;
+          <strong>Backend:</strong> Node.js, Express &nbsp;|&nbsp;
+          <strong>Database:</strong> MongoDB
+        </p>
+      </div>
+
+      <div class="modal__footer">
+        <a href="https://quiznova-4gii.onrender.com/" target="_blank" rel="noopener noreferrer" class="major-btn-primary">OPEN LIVE DEMO <span>&#8599;</span></a>
+        <button type="button" class="major-btn-outline" data-close-quiz-modal>CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Portal Details Modal -->
+  <div id="feedbackModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-feedback-modal></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div class="modal__brand">
+          <div>
+            <h3 id="feedbackModalTitle" class="modal__title">Feedback <span>Portal</span></h3>
+            <p class="modal__sub">PRODUCT REVIEW &amp; MODERATION SYSTEM &middot; REACT 19 + VITE 8</p>
+          </div>
+        </div>
+        <button id="closeFeedbackModalBtn" class="modal__close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal__body">
+        <h4 class="modal__section-title">What It Does</h4>
+        <p class="modal__text">
+          A React 19 frontend application where users can browse 120 dynamically generated products across 6 categories, filter by category, sort by price (low-to-high / high-to-low), open product detail routes, and submit 1&ndash;5 star ratings and reviews. Submitted reviews start as <strong>PENDING</strong> until an admin approves or rejects them from the <code>/admin</code> moderation dashboard, automatically updating the product's visible reviews and average rating.
+        </p>
+
+        <h4 class="modal__section-title">Main Features &amp; Structure</h4>
+        <ul class="modal__list">
+          <li><strong>Catalog &amp; Filtering:</strong> 120 dynamic products, 6 categories, price sorting, and INR formatting via <code>Intl</code> API.</li>
+          <li><strong>Moderation Workflow:</strong> Pending review queue on <code>/admin</code> (<code>AdminDashboard.jsx</code>) with approve/reject controls and LocalStorage persistence (<code>storage.js</code>).</li>
+          <li><strong>Tech Stack:</strong> React 19, Vite 8, React Router DOM 7, JavaScript, CSS (dark glassmorphism UI), Lucide React icons.</li>
+        </ul>
+      </div>
+
+      <div class="modal__footer">
+        <button type="button" class="major-btn-outline" data-close-feedback-modal>CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Portal Demo Pop-Up -->
+  <div id="feedbackDemoModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="feedbackDemoTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-feedback-demo></div>
+    <div class="modal__panel" style="max-width: 500px;">
+      <div class="modal__header">
+        <div class="modal__brand">
+          <div>
+            <h3 id="feedbackDemoTitle" class="modal__title">Live Demo <span>Not Available</span></h3>
+            <p class="modal__sub">FEEDBACK PORTAL &middot; REACT 19 + LOCALSTORAGE</p>
+          </div>
+        </div>
+        <button id="closeFeedbackDemoBtn" class="modal__close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal__body">
+        <p class="modal__text">
+          Live demo is currently <strong>not available</strong> online for <strong>Feedback Portal</strong>.
+        </p>
+        <p class="modal__text">
+          This React 19 + Vite 8 application uses Browser LocalStorage for product &amp; review persistence. You can check <strong>View Details</strong> for the complete feature breakdown and architecture.
+        </p>
+      </div>
+
+      <div class="modal__footer">
+        <button type="button" class="major-btn-primary" data-close-feedback-demo>GOT IT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- B.Tech Notes Hub Details Modal -->
+  <div id="notesModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="notesModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-notes-modal></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div class="modal__brand">
+          <div>
+            <h3 id="notesModalTitle" class="modal__title">B.Tech <span>Notes Hub</span></h3>
+            <p class="modal__sub">ACADEMIC STUDY &amp; PYQ PORTAL</p>
+          </div>
+        </div>
+        <button id="closeNotesModalBtn" class="modal__close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal__body">
+        <h4 class="modal__section-title">Project Overview</h4>
+        <p class="modal__text">
+          Built a centralized academic resource hub designed for B.Tech engineering students to quickly access organized, semester-wise lecture notes, unit-wise handwritten PDFs, syllabus copies, and Previous Year Question Papers (PYQs) before exams.
+        </p>
+
+        <h4 class="modal__section-title">Main Features</h4>
+        <ul class="modal__list">
+          <li><strong>Semester &amp; Branch Organization:</strong> Clean navigation across semesters and core subjects for fast exam prep.</li>
+          <li><strong>Notes &amp; PYQ Archive:</strong> Curated unit-wise PDFs, important questions, and previous year university papers.</li>
+          <li><strong>Instant Subject Search:</strong> Filter subjects and study materials quickly with a responsive, mobile-friendly UI.</li>
+        </ul>
+      </div>
+
+      <div class="modal__footer">
+        <button type="button" class="major-btn-outline" data-close-notes-modal>CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- B.Tech Notes Hub Demo Pop-Up -->
+  <div id="notesDemoModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="notesDemoTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-notes-demo></div>
+    <div class="modal__panel" style="max-width: 500px;">
+      <div class="modal__header">
+        <div class="modal__brand">
+          <div>
+            <h3 id="notesDemoTitle" class="modal__title">Live Demo <span>Not Available</span></h3>
+            <p class="modal__sub">B.TECH NOTES HUB &middot; STUDY PORTAL</p>
+          </div>
+        </div>
+        <button id="closeNotesDemoBtn" class="modal__close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal__body">
+        <p class="modal__text">
+          Live demo is currently <strong>not available</strong> online for <strong>B.Tech Notes Hub</strong>.
+        </p>
+        <p class="modal__text">
+          You can explore the complete feature breakdown in <strong>View Details</strong> or reach out via Contact for a quick walkthrough.
+        </p>
+      </div>
+
+      <div class="modal__footer">
+        <button type="button" class="major-btn-primary" data-close-notes-demo>GOT IT</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js?v=98"></script>
+</body>
+</html>
